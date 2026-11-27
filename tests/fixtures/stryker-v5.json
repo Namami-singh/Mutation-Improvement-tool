@@ -1,0 +1,53 @@
+{
+  "files": {
+    "src/calculator.ts": {
+      "language": "typescript",
+      "mutants": [
+        {
+          "id": "1",
+          "mutatorName": "ConditionalExpression",
+          "location": {
+            "start": { "line": 5, "column": 10 },
+            "end": { "line": 5, "column": 20 }
+          },
+          "replacement": "true",
+          "original": "x > 0",
+          "status": "Survived",
+          "coveredBy": ["should return zero for negative input"],
+          "killedBy": []
+        },
+        {
+          "id": "2",
+          "mutatorName": "ArithmeticOperator",
+          "location": {
+            "start": { "line": 10, "column": 14 },
+            "end": { "line": 10, "column": 17 }
+          },
+          "replacement": "-",
+          "original": "+",
+          "status": "Killed",
+          "coveredBy": ["should add two numbers"],
+          "killedBy": ["should add two numbers"]
+        }
+      ]
+    },
+    "src/validator.ts": {
+      "language": "typescript",
+      "mutants": [
+        {
+          "id": "3",
+          "mutatorName": "BooleanLiteral",
+          "location": {
+            "start": { "line": 3, "column": 9 },
+            "end": { "line": 3, "column": 13 }
+          },
+          "replacement": "false",
+          "original": "true",
+          "status": "NoCoverage",
+          "coveredBy": [],
+          "killedBy": []
+        }
+      ]
+    }
+  }
+}

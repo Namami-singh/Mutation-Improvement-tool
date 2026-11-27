@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.js.map
+.DS_Store
+coverage/
+*.tgz
+.env
+.env.local
+.mutguard-ctx.json
+
+# IDE directories
+.idea/
+.vscode/
+*.iml
+
+# Mutation reports generated at runtime (not the demo fixture)
+reports/mutation/
+target/pit-reports/
+stryker-tmp/

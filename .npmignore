@@ -1,0 +1,10 @@
+src/
+tests/
+demo/
+.github/
+*.md
+!README.md
+tsconfig.json
+.env
+.env.local
+coverage/
