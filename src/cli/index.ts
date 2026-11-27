@@ -24,6 +24,10 @@ program
   .option('-p, --project-dir <dir>', 'project root directory', process.cwd())
   .action(async (opts: Record<string, string | boolean>) => {
     const threshold = parseInt(String(opts['threshold']), 10);
+    if (isNaN(threshold) || threshold < 0 || threshold > 100) {
+      process.stderr.write('Error: --threshold must be a number between 0 and 100\n');
+      process.exit(1);
+    }
     const maxMutantsRaw = String(opts['maxMutants'] ?? '');
     await runCheck({
       threshold,
@@ -47,6 +51,10 @@ program
   .option('-p, --project-dir <dir>', 'project root directory', process.cwd())
   .action(async (opts: Record<string, string | boolean>) => {
     const threshold = parseInt(String(opts['threshold']), 10);
+    if (isNaN(threshold) || threshold < 0 || threshold > 100) {
+      process.stderr.write('Error: --threshold must be a number between 0 and 100\n');
+      process.exit(1);
+    }
     const maxMutantsRaw = String(opts['maxMutants'] ?? '');
     await runMutations({
       threshold,
